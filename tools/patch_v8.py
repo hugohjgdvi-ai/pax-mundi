@@ -1,39 +1,47 @@
 #!/usr/bin/env python3
-# Phase 1 : diagnostic de index.html (taille, images, couleurs, decoupage regions)
-import re, json
+# Phase 2 : fond parchemin + vignette photo -> SVG
+import re, json, shutil
+shutil.copy('index.html', 'index.html.bak')
 src = open('index.html', encoding='utf-8').read()
-rep = {'size': len(src)}
+orig = src
+log = {}
 
-# Images
-imgs = re.findall(r'<img[^>]{0,200}', src)
-rep['img_count'] = len(imgs)
-rep['img_samples'] = [i[:180] for i in imgs[:40]]
-# classes utilisees
-rep['img_class_counts'] = {}
-for m in re.finditer(r'<img[^>]*class="([^"]*)"', src):
-    for c in m.group(1).split():
-        rep['img_class_counts'][c] = rep['img_class_counts'].get(c, 0) + 1
+# 1) Palette parchemin : remplacement des variables CSS racine
+old_root = ':root{--bg:#0b1620;--pan:#141f2b;--pan2:#1b2836;--gold:#d8b45a;--gold2:#f0d693;--line:#3a4b5c;--txt:#e8e4d8;--red:#c8442e;--grn:#3f9d55;}'
+new_root = ':root{--bg:#e8e2d5;--pan:#f3ecd9;--pan2:#efe6cf;--gold:#8a6d2b;--gold2:#6b4f1d;--line:#b5a888;--txt:#3a2f1d;--red:#c8442e;--grn:#3f9d55;}'
+if old_root in src:
+    src = src.replace(old_root, new_root, 1)
+    log['root'] = 'ok'
+else:
+    log['root'] = 'INTROUVABLE'
 
-# CSS variables / couleurs
-rep['root_css'] = re.findall(r':root\{[^}]*\}', src)[:3]
+# 2) Bloc CSS parchemin ajoute a la fin du premier <style>
+extra = '''
+/* ===== V8 : fond parchemin ===== */
+html,body{background:#e8e2d5!important}
+#mapwrap,#map{background:#b8c7d1!important}
+.bcard{background:#f5eedb!important;border-color:#c9bb97!important}
+.bcard.locked{background:#efe6cf!important;border-color:#bdb093!important}
+.bicon,.imgp{background:#efe6cf!important;border-color:#c9bb97!important}
+#startov,#provbar,.micon,#flagrow,#menuicons,#resbar,#mktrow,#dayrow{background:#f3ecd9!important}
+.ptab{color:#6b5d3f}.ptab.on{color:#6b4f1d!important}
+'''
+i = src.find('</style>')
+if i >= 0:
+    src = src[:i] + extra + src[i:]
+    log['style'] = 'ok'
+else:
+    log['style'] = 'INTROUVABLE'
 
-# Decoupage regions : mots-cles
-kws = ['AIRE_CIBLE', '1200', 'kmeans', 'REGMAP', 'nbReg', 'regions', 'provinces', 'area']
-rep['kw'] = {}
-for kw in kws:
-    idxs = [m.start() for m in re.finditer(re.escape(kw), src)]
-    rep['kw'][kw] = {'count': len(idxs), 'first': idxs[:8]}
-# extraits autour des mots-cles interessants
-def around(pos, n=600):
-    return src[max(0,pos-300):pos+300]
-extra = []
-for kw in ['kmeans', 'REGMAP', 'nbReg', 'AIRE_CIBLE']:
-    if rep['kw'][kw]['count']:
-        extra.append({'kw': kw, 'pos': rep['kw'][kw]['first'][0], 'ctx': around(rep['kw'][kw]['first'][0])})
-rep['ctx'] = extra
+# 3) Vignette photo .imgp -> SVG direct (force l'erreur -> fallback SVG deja present)
+pat = '<img class="imgp" src="'
+n = src.count(pat)
+src = src.replace(pat + "'+u+'\"", pat + "'/x'\"")
+log['imgp_forced'] = n
 
-# fin du fichier (structure)
-rep['tail'] = src[-3000:]
-
+open('index.html', 'w', encoding='utf-8').write(src)
+log['changed'] = len(src) != len(orig)
+rep = json.load(open('tools/patch_report.json', encoding='utf-8')) if __import__('os').path.exists('tools/patch_report.json') else {}
+rep['phase2'] = log
 json.dump(rep, open('tools/patch_report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('OK', rep['size'], rep['img_count'])
+print('PHASE2', log)
