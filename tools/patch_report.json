@@ -1,0 +1,69 @@
+{
+ "size": 6354646,
+ "img_count": 2,
+ "img_samples": [
+  "<img class=\"imgp\" src=\"'+u+'\" onerror=\"this.outerHTML=\\''+svg.replace(/\"/g,'&quot;')+'\\'\"",
+  "<img src=\"https://flagcdn.com/w80/'+(ISO2[C[i].n]&&ISO2[C[i].n]!=='@'?ISO2[C[i].n]:'xx')+'.png\" onerror=\"this.style.display=\\'none\\'\" crossorigin=\"anonymous\""
+ ],
+ "img_class_counts": {
+  "imgp": 1
+ },
+ "root_css": [
+  ":root{--bg:#0b1620;--pan:#141f2b;--pan2:#1b2836;--gold:#d8b45a;--gold2:#f0d693;--line:#3a4b5c;--txt:#e8e4d8;--red:#c8442e;--grn:#3f9d55;}"
+ ],
+ "kw": {
+  "AIRE_CIBLE": {
+   "count": 0,
+   "first": []
+  },
+  "1200": {
+   "count": 66,
+   "first": [
+    249245,
+    253666,
+    260474,
+    345570,
+    383729,
+    406961,
+    411071,
+    559398
+   ]
+  },
+  "kmeans": {
+   "count": 0,
+   "first": []
+  },
+  "REGMAP": {
+   "count": 0,
+   "first": []
+  },
+  "nbReg": {
+   "count": 0,
+   "first": []
+  },
+  "regions": {
+   "count": 2,
+   "first": [
+    4753170,
+    4753196
+   ]
+  },
+  "provinces": {
+   "count": 2,
+   "first": [
+    4762096,
+    4764481
+   ]
+  },
+  "area": {
+   "count": 3,
+   "first": [
+    4731621,
+    4731647,
+    4731920
+   ]
+  }
+ },
+ "ctx": [],
+ "tail": "tion(ids){\n  if(NET.mode==='client'&&NET.started){try{NET.conn.send({t:'cmd',c:{t:'heal',ids:[].concat(ids).map(Number)}});}catch(e){}}\n  return _healOrder(ids);\n};\ntoggleHold=function(ids){\n  if(NET.mode==='client'&&NET.started){try{NET.conn.send({t:'cmd',c:{t:'hold',ids:[].concat(ids).map(Number)}});}catch(e){}}\n  return _toggleHold(ids);\n};\nsetOrder=function(ids,x,y){\n  if(NET.mode==='client'&&NET.started){try{NET.conn.send({t:'cmd',c:{t:'ord',ids:[].concat(ids).map(Number),x:+x,y:+y}});}catch(e){}}\n  return _setOrder(ids,x,y);\n};\ndeclareWar=function(a,b){\n  if(NET.mode==='client'&&NET.started&&a===PL){try{NET.conn.send({t:'cmd',c:{t:'war',tg:+b}});}catch(e){}}\n  return _declareWar(a,b);\n};\nmakePeace=function(a,b){\n  if(NET.mode==='client'&&NET.started&&a===PL){try{NET.conn.send({t:'cmd',c:{t:'peace',tg:+b}});}catch(e){}}\n  return _makePeace(a,b);\n};\nsetRel=function(a,b,v){\n  if(NET.mode==='client'&&NET.started&&(a===PL||b===PL)){try{NET.conn.send({t:'cmd',c:{t:'rel',tg:b===PL?a:b,v:v}});}catch(e){}}\n  return _setRel(a,b,v);\n};\nqueueB=function(p,what){\n  if(NET.mode==='client'&&NET.started){\n    const ok=_queueB(p,what);\n    if(ok){try{NET.conn.send({t:'cmd',c:{t:what.b?'build':'unit',pg:p.pg,b:what.b||'',u:what.u||''}});}catch(e){}}\n    return ok;\n  }\n  return _queueB(p,what);\n};\nbuyResearch=function(br){\n  if(NET.mode==='client'&&NET.started){try{NET.conn.send({t:'cmd',c:{t:'res',br:br}});}catch(e){}}\n  return _buyResearch(br);\n};\nmarketTrade=function(r,dir,q){\n  if(NET.mode==='client'&&NET.started){try{NET.conn.send({t:'cmd',c:{t:'trade',r:r,d:dir,q:q}});}catch(e){}}\n  return _marketTrade(r,dir,q);\n};\ndealSpy=function(cid){\n  if(NET.mode==='client'&&NET.started){try{NET.conn.send({t:'cmd',c:{t:'spy',tg:+cid}});}catch(e){}}\n  return _dealSpy(cid);\n};\nproposeFusion=function(a,b){\n  if(NET.mode==='client'&&NET.started&&a===PL){try{NET.conn.send({t:'cmd',c:{t:'fusion',tg:+b}});}catch(e){}}\n  return _proposeFusion(a,b);\n};\nendTurn=function(){\n  if(NET.mode==='client'&&NET.started){gameClock.left=0;return;}\n  const r=_endTurn();\n  netSync(true);\n  return r;\n};\n// ---- bouton JOUER : aiguillage solo / hebergeur / client ----\n(function(){\n  const el=document.getElementById('playbtn');\n  if(!el)return;\n  el.onclick=()=>{\n    if(chosenCi<0){toast('Choisis un pays !');return;}\n    if(NET.mode==='client'&&!NET.started){\n      if(!NET.joined){toast('Rejoins d\\'abord une salle (PLUS \\u2192 MULTIJOUEUR)');return;}\n      try{NET.conn.send({t:'choose',ci:chosenCi});NET.waiting=true;}catch(e){}\n      document.getElementById('startov').classList.add('hidden');\n      toast('\\u23f3 Pays demande \\u2014 en attente de l\\'hote\\u2026');\n    }else if(NET.mode==='host'&&!NET.started){\n      NET.hostCi=chosenCi;\n      document.getElementById('startov').classList.add('hidden');\n      toast('Pays reserve : '+nameOf(chosenCi)+'. PLUS \\u2192 LANCER quand tout le monde a choisi.');\n      renderPlusWin();\n    }else startGame(chosenCi);\n  };\n})();\n\n\n</script>\n</body>\n</html>\n"
+}
