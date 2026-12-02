@@ -244,5 +244,12 @@
    ],
    "ctx": "  if(bgc.width!==w)bgc.width=w;\n  if(bgc.height!==h)bgc.height=h;\n  if(!paths)return;\n  const c2=bgcx,z=bgcam.z;\n  c2.setTransform(1,0,0,1,0,0);\n  c2.clearRect(0,0,w,h);\n  const g=c2.createLinearGradient(0,0,0,h);\n  g.addColorStop(0,'#0d2b45');g.addColorStop(0.5,'#0a2036');g.addColorStop(1,'#0c2438');\n  c2.fillStyle=g;c2.fillRect(0,0,w,h);\n  const "
   }
- ]
+ ],
+ "phase5": {
+  "sea": 1,
+  "grid": 1,
+  "coast": 1,
+  "provb": 1,
+  "hpbar": 1
+ }
 }

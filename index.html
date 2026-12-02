@@ -975,12 +975,12 @@ function renderBg(){
   c2.setTransform(1,0,0,1,0,0);
   c2.clearRect(0,0,w,h);
   const g=c2.createLinearGradient(0,0,0,h);
-  g.addColorStop(0,'#0d2b45');g.addColorStop(0.5,'#0a2036');g.addColorStop(1,'#0c2438');
+  g.addColorStop(0,'#cbd8e0');g.addColorStop(0.5,'#b8c7d1');g.addColorStop(1,'#bfd0da');
   c2.fillStyle=g;c2.fillRect(0,0,w,h);
   const step=z>6?2:z>2?5:15;
   const wx0=(0-w/2)/z+bgcam.x,wx1=(w-w/2)/z+bgcam.x;
   const wy0=bgcam.y+h/(2*z),wy1=bgcam.y-h/(2*z);
-  c2.strokeStyle='rgba(90,140,190,0.07)';c2.lineWidth=1;
+  c2.strokeStyle='rgba(58,47,29,0.10)';c2.lineWidth=1;
   c2.beginPath();
   for(let x=Math.floor(wx0/step)*step;x<wx1;x+=step){const px=w/2+(x-bgcam.x)*z;c2.moveTo(px,0);c2.lineTo(px,h);}
   for(let y=Math.floor(wy1/step)*step;y<wy0;y+=step){const py=h/2+(bgcam.y-y)*z;c2.moveTo(0,py);c2.lineTo(w,py);}
@@ -1017,13 +1017,13 @@ function renderBg(){
     let drawIt=false;
     for(const p of provs){const bb=p.bb;if(bb[2]>=vx0&&bb[0]<=vx1){drawIt=true;break;}}
     if(!drawIt)continue;
-    c2.strokeStyle='rgba(232,228,216,0.55)';
+    c2.strokeStyle='rgba(58,47,29,0.55)';
     c2.beginPath();
     for(const p of provs)c2.stroke(p.path);
   }
   // bordures provinces (fines) seulement en zoom proche
   if(z>=3){
-    c2.lineWidth=0.6/z;c2.strokeStyle='rgba(10,20,30,0.4)';
+    c2.lineWidth=0.6/z;c2.strokeStyle='rgba(58,47,29,0.45)';
     for(const p of PROVS){
       const bb=p.bb;
       if(bb[2]<vx0||bb[0]>vx1)continue;
@@ -1117,7 +1117,7 @@ function draw(){
     ctx.fillText(armyCount(a),px-w/12,py-h*0.02);
     // barre de vie
     if(a.hp<100){
-      ctx.fillStyle='#222f3d';ctx.fillRect(px-w/2,py-h/2-4,w,3);
+      ctx.fillStyle='rgba(58,47,29,0.35)';ctx.fillRect(px-w/2,py-h/2-4,w,3);
       ctx.fillStyle='#c8442e';ctx.fillRect(px-w/2,py-h/2-4,w*a.hp/100,3);
     }
     if(sel&&selected.length>1){
