@@ -47,5 +47,202 @@
   "strokeStyle=sel?'#f0d693':'rgba(0,0,0,0.8)'",
   "strokeStyle='#7ec8f0'",
   "strokeStyle='#000'"
+ ],
+ "phase4": {
+  "ver": 2,
+  "style_len": 12212
+ },
+ "canvas_ctx": [
+  {
+   "kind": "fillStyle",
+   "val": "g",
+   "ctx": "t(0,0,w,h);\n  const g=c2.createLinearGradient(0,0,0,h);\n  g.addColorStop(0,'#0d2b45');g.addColorStop(0.5,'#0a2036');g.addColorStop(1,'#0c2438');\n  c2.fillStyle=g;c2.fillRect(0,0,w,h);\n  const step=z>6?2:z>2?5:15;\n  const wx0=(0-w/2)/z+bgcam.x,wx1=(w-w/2)/z+bgcam.x;\n  co"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'rgba(90,140,190,0.07)'",
+   "ctx": "ect(0,0,w,h);\n  const step=z>6?2:z>2?5:15;\n  const wx0=(0-w/2)/z+bgcam.x,wx1=(w-w/2)/z+bgcam.x;\n  const wy0=bgcam.y+h/(2*z),wy1=bgcam.y-h/(2*z);\n  c2.strokeStyle='rgba(90,140,190,0.07)';c2.lineWidth=1;\n  c2.beginPath();\n  for(let x=Math.floor(wx0/step)*step;x<wx1;x+=ste"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "shadeOf(f.color,-18)",
+   "ctx": "factions[ci];\n    if(!f||!f.alive)continue;\n    const bbv=countryBBox(ci);\n    if(bbv[2]<vx0||bbv[0]>vx1||bbv[3]<vyB-3||bbv[1]>vyA+3)continue;\n    c2.fillStyle=shadeOf(f.color,-18);\n    c2.fill(c.path);\n  }\n  let lastFill='';\n  for(const p of PROVS){\n    const bb=p.bb;\n"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "fill",
+   "ctx": ")continue;\n    const f=factions[p.owner];\n    const fill=p.owner===PL?'#c9b06a':(f?(f.alive?f.color:'#57626d'):'#57626d');\n    if(fill!==lastFill){c2.fillStyle=fill;lastFill=fill;}\n    c2.fill(p.path);\n  }\n  // bordures pays (paisses claires)\n  c2.lineWidth=Math.max(1.2"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'rgba(232,228,216,0.55)'",
+   "ctx": "ntinue;\n    let drawIt=false;\n    for(const p of provs){const bb=p.bb;if(bb[2]>=vx0&&bb[0]<=vx1){drawIt=true;break;}}\n    if(!drawIt)continue;\n    c2.strokeStyle='rgba(232,228,216,0.55)';\n    c2.beginPath();\n    for(const p of provs)c2.stroke(p.path);\n  }\n  // bordures "
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'rgba(10,20,30,0.4)'",
+   "ctx": "ath();\n    for(const p of provs)c2.stroke(p.path);\n  }\n  // bordures provinces (fines) seulement en zoom proche\n  if(z>=3){\n    c2.lineWidth=0.6/z;c2.strokeStyle='rgba(10,20,30,0.4)';\n    for(const p of PROVS){\n      const bb=p.bb;\n      if(bb[2]<vx0||bb[0]>vx1)continue"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#f0d693'",
+   "ctx": ">Hpx)continue;\n      if(c.cap){\n        // icône CAPITALE : tête de soldat (casque + visage)\n        ctx.beginPath();ctx.arc(px,py-0.4,2.7,0,6.3);ctx.fillStyle='#f0d693';ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.lineWidth=0.8;ctx.stroke();\n        ctx.beginPath("
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#141f2b'",
+   "ctx": "cône CAPITALE : tête de soldat (casque + visage)\n        ctx.beginPath();ctx.arc(px,py-0.4,2.7,0,6.3);ctx.fillStyle='#f0d693';ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.lineWidth=0.8;ctx.stroke();\n        ctx.beginPath();ctx.arc(px,py-0.8,3.3,Math.PI,0);ctx.close"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#8a6d2b'",
+   "ctx": "ill();\n        ctx.strokeStyle='#141f2b';ctx.lineWidth=0.8;ctx.stroke();\n        ctx.beginPath();ctx.arc(px,py-0.8,3.3,Math.PI,0);ctx.closePath();ctx.fillStyle='#8a6d2b';ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.stroke();\n        ctx.beginPath();ctx.moveTo(px-4."
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#141f2b'",
+   "ctx": ".lineWidth=0.8;ctx.stroke();\n        ctx.beginPath();ctx.arc(px,py-0.8,3.3,Math.PI,0);ctx.closePath();ctx.fillStyle='#8a6d2b';ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.stroke();\n        ctx.beginPath();ctx.moveTo(px-4.2,py-0.8);ctx.lineTo(px+4.2,py-0.8);ctx.stro"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#5c4920'",
+   "ctx": "'#8a6d2b';ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.stroke();\n        ctx.beginPath();ctx.moveTo(px-4.2,py-0.8);ctx.lineTo(px+4.2,py-0.8);ctx.strokeStyle='#5c4920';ctx.lineWidth=1.4;ctx.stroke();\n        ctx.fillStyle='#e8e4d8';ctx.font='bold 10px Verdana';ctx.t"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#e8e4d8'",
+   "ctx": "();\n        ctx.beginPath();ctx.moveTo(px-4.2,py-0.8);ctx.lineTo(px+4.2,py-0.8);ctx.strokeStyle='#5c4920';ctx.lineWidth=1.4;ctx.stroke();\n        ctx.fillStyle='#e8e4d8';ctx.font='bold 10px Verdana';ctx.textAlign='center';\n        if(cam.z>=2.6)ctx.fillText('★ '+c.name,"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#dfe6ec'",
+   "ctx": "tyle='#e8e4d8';ctx.font='bold 10px Verdana';ctx.textAlign='center';\n        if(cam.z>=2.6)ctx.fillText('★ '+c.name,px,py-9);\n      }else{\n        ctx.fillStyle='#dfe6ec';ctx.beginPath();ctx.arc(px,py,2.2,0,6.3);ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.stroke();"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#141f2b'",
+   "ctx": "=2.6)ctx.fillText('★ '+c.name,px,py-9);\n      }else{\n        ctx.fillStyle='#dfe6ec';ctx.beginPath();ctx.arc(px,py,2.2,0,6.3);ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.stroke();\n        if(cam.z>=4){ctx.fillStyle='#b9c4cf';ctx.font='9px Verdana';ctx.textAlign='c"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#b9c4cf'",
+   "ctx": "ctx.fillStyle='#dfe6ec';ctx.beginPath();ctx.arc(px,py,2.2,0,6.3);ctx.fill();\n        ctx.strokeStyle='#141f2b';ctx.stroke();\n        if(cam.z>=4){ctx.fillStyle='#b9c4cf';ctx.font='9px Verdana';ctx.textAlign='center';ctx.fillText(c.name,px,py-5);}\n      }\n    }\n  }\n  // "
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#f0d693'",
+   "ctx": "dead||!a.order)continue;\n    if(a.fid!==PL)continue;\n    const x0=projX(a.pos[0]),y0=projY(a.pos[1]),x1=projX(a.order.x),y1=projY(a.order.y);\n    ctx.strokeStyle='#f0d693';ctx.lineWidth=2;ctx.setLineDash([6,4]);\n    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ct"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#f0d693'",
+   "ctx": "([6,4]);\n    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();\n    ctx.setLineDash([]);\n    const an=Math.atan2(y1-y0,x1-x0);\n    ctx.fillStyle='#f0d693';\n    ctx.beginPath();\n    ctx.moveTo(x1,y1);\n    ctx.lineTo(x1-10*Math.cos(an-0.4),y1-10*Math.sin(an"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "f?f.color:'#666'",
+   "ctx": "neTo(px+w/2,py+h/2);\n    ctx.lineTo(px-w/6,py+h/2);\n    ctx.lineTo(px-w/6,py+h/2+w*0.18);\n    ctx.lineTo(px-w/2,py+h/2);\n    ctx.closePath();\n    ctx.fillStyle=f?f.color:'#666';\n    ctx.fill();\n    ctx.lineWidth=sel?2.4:1;\n    ctx.strokeStyle=sel?'#f0d693':'rgba(0,0,0,0"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "sel?'#f0d693':'rgba(0,0,0,0.8)'",
+   "ctx": "w*0.18);\n    ctx.lineTo(px-w/2,py+h/2);\n    ctx.closePath();\n    ctx.fillStyle=f?f.color:'#666';\n    ctx.fill();\n    ctx.lineWidth=sel?2.4:1;\n    ctx.strokeStyle=sel?'#f0d693':'rgba(0,0,0,0.8)';\n    ctx.stroke();\n    ctx.fillStyle='#0d151d';\n    ctx.font='bold '+Math.ro"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#0d151d'",
+   "ctx": "llStyle=f?f.color:'#666';\n    ctx.fill();\n    ctx.lineWidth=sel?2.4:1;\n    ctx.strokeStyle=sel?'#f0d693':'rgba(0,0,0,0.8)';\n    ctx.stroke();\n    ctx.fillStyle='#0d151d';\n    ctx.font='bold '+Math.round(h*0.52)+'px Verdana';\n    ctx.textAlign='center';ctx.textBaseline='"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#222f3d'",
+   "ctx": "  ctx.textAlign='center';ctx.textBaseline='middle';\n    ctx.fillText(armyCount(a),px-w/12,py-h*0.02);\n    // barre de vie\n    if(a.hp<100){\n      ctx.fillStyle='#222f3d';ctx.fillRect(px-w/2,py-h/2-4,w,3);\n      ctx.fillStyle='#c8442e';ctx.fillRect(px-w/2,py-h/2-4,w*a.hp"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#c8442e'",
+   "ctx": "ext(armyCount(a),px-w/12,py-h*0.02);\n    // barre de vie\n    if(a.hp<100){\n      ctx.fillStyle='#222f3d';ctx.fillRect(px-w/2,py-h/2-4,w,3);\n      ctx.fillStyle='#c8442e';ctx.fillRect(px-w/2,py-h/2-4,w*a.hp/100,3);\n    }\n    if(sel&&selected.length>1){\n      ctx.fillStyl"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#f0d693'",
+   "ctx": "lRect(px-w/2,py-h/2-4,w,3);\n      ctx.fillStyle='#c8442e';ctx.fillRect(px-w/2,py-h/2-4,w*a.hp/100,3);\n    }\n    if(sel&&selected.length>1){\n      ctx.fillStyle='#f0d693';ctx.font='bold 9px Verdana';ctx.textBaseline='bottom';\n      ctx.fillText(a.tag.split(' — ')[0],px,p"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#dfe6ec'",
+   "ctx": "93';ctx.font='bold 9px Verdana';ctx.textBaseline='bottom';\n      ctx.fillText(a.tag.split(' — ')[0],px,py-h/2-6);\n    }\n    if(cam.z>=2.4){\n      ctx.fillStyle='#dfe6ec';ctx.font='8px Verdana';ctx.textBaseline='top';ctx.textAlign='left';\n      ctx.fillText(a.tag.split('"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "rt[1]",
+   "ctx": "];\n      const px=projX(capP.cx),py=projY(capP.cy);\n      if(px<0||px>Wpx||py<0||py>Hpx)continue;\n      ctx.beginPath();ctx.arc(px,py+15,6,0,6.3);ctx.fillStyle=rt[1];ctx.fill();ctx.strokeStyle='#141f2b';ctx.lineWidth=0.8;ctx.stroke();\n      ctx.fillStyle=rt[2];ctx.font="
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#141f2b'",
+   "ctx": "),py=projY(capP.cy);\n      if(px<0||px>Wpx||py<0||py>Hpx)continue;\n      ctx.beginPath();ctx.arc(px,py+15,6,0,6.3);ctx.fillStyle=rt[1];ctx.fill();ctx.strokeStyle='#141f2b';ctx.lineWidth=0.8;ctx.stroke();\n      ctx.fillStyle=rt[2];ctx.font='bold 8px Verdana';ctx.textAlig"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "rt[2]",
+   "ctx": "e;\n      ctx.beginPath();ctx.arc(px,py+15,6,0,6.3);ctx.fillStyle=rt[1];ctx.fill();ctx.strokeStyle='#141f2b';ctx.lineWidth=0.8;ctx.stroke();\n      ctx.fillStyle=rt[2];ctx.font='bold 8px Verdana';ctx.textAlign='center';ctx.fillText(rt[0],px,py+18);\n    }\n  }\n  // drag box"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#7ec8f0'",
+   "ctx": "  ctx.fillStyle=rt[2];ctx.font='bold 8px Verdana';ctx.textAlign='center';ctx.fillText(rt[0],px,py+18);\n    }\n  }\n  // drag box\n  if(dragBox){\n    ctx.strokeStyle='#7ec8f0';ctx.lineWidth=1.5;ctx.fillStyle='rgba(126,200,240,0.12)';\n    const x=Math.min(dragBox.x0,dragBox."
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'rgba(126,200,240,0.12)'",
+   "ctx": "dana';ctx.textAlign='center';ctx.fillText(rt[0],px,py+18);\n    }\n  }\n  // drag box\n  if(dragBox){\n    ctx.strokeStyle='#7ec8f0';ctx.lineWidth=1.5;ctx.fillStyle='rgba(126,200,240,0.12)';\n    const x=Math.min(dragBox.x0,dragBox.x1),y=Math.min(dragBox.y0,dragBox.y1);\n    c"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#000'",
+   "ctx": "L(ci);\n  if(u){\n    const img=new Image();\n    img.onload=()=>{try{if(!cv.getContext)throw 0;const c=cv.getContext('2d');c.drawImage(img,0,0,34,23);c.strokeStyle='#000';c.strokeRect(0.5,0.5,33,22);flagOK[ci]=true;}catch(e){flagFallback(ci,cv);}};\n    img.onerror=()=>fla"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "f.color",
+   "ctx": " }\n  flagFallback(ci,cv);\n}\nfunction flagFallback(ci,cv){\n  if(!cv||!cv.getContext)return;\n  const c=cv.getContext('2d');\n  const f=factions[ci];\n  c.fillStyle=f.color;c.fillRect(0,0,34,23);\n  c.fillStyle='rgba(0,0,0,0.25)';c.fillRect(0,15,34,8);\n  c.fillStyle='#f0d693'"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'rgba(0,0,0,0.25)'",
+   "ctx": "back(ci,cv){\n  if(!cv||!cv.getContext)return;\n  const c=cv.getContext('2d');\n  const f=factions[ci];\n  c.fillStyle=f.color;c.fillRect(0,0,34,23);\n  c.fillStyle='rgba(0,0,0,0.25)';c.fillRect(0,15,34,8);\n  c.fillStyle='#f0d693';c.fillRect(0,0,5,23);\n  c.strokeStyle='#000'"
+  },
+  {
+   "kind": "fillStyle",
+   "val": "'#f0d693'",
+   "ctx": "cv.getContext('2d');\n  const f=factions[ci];\n  c.fillStyle=f.color;c.fillRect(0,0,34,23);\n  c.fillStyle='rgba(0,0,0,0.25)';c.fillRect(0,15,34,8);\n  c.fillStyle='#f0d693';c.fillRect(0,0,5,23);\n  c.strokeStyle='#000';c.strokeRect(0.5,0.5,33,22);\n}\nfunction startGame(ci){\n"
+  },
+  {
+   "kind": "strokeStyle",
+   "val": "'#000'",
+   "ctx": " c.fillStyle=f.color;c.fillRect(0,0,34,23);\n  c.fillStyle='rgba(0,0,0,0.25)';c.fillRect(0,15,34,8);\n  c.fillStyle='#f0d693';c.fillRect(0,0,5,23);\n  c.strokeStyle='#000';c.strokeRect(0.5,0.5,33,22);\n}\nfunction startGame(ci){\n  chosenCi=ci;\n  buildWorld();\n  setupWorld(ci"
+  }
+ ],
+ "sea_hits": [
+  {
+   "kw": "'sea'",
+   "pos": [
+    4728772,
+    4728900,
+    4729033,
+    4729156,
+    4729283
+   ],
+   "ctx": "Avion de transport',d:'air',rng:5,atk:0,def:6,hp:9,airlift:true,dmB:0,dmM:0,dse:0,cost:{m:650,k:90,o:55},up:{m:18,o:8}},\ntorpilleur:{n:'Torpilleur',d:'sea',atk:8,def:5,hp:12,rng:2.2,dmB:6,dmM:6,dse:9,cost:{m:320,k:70,o:25},up:{m:10,o:3}},\nfregate_furtive:{n:'Frégate furtive',d:'sea',atk:15,def:13,hp:14,rng:3,stealth:true,dmB:12,dmM:10,dse:11,cost:{"
+  },
+  {
+   "kw": "clearRect",
+   "pos": [
+    4763011,
+    4765762
+   ],
+   "ctx": "  if(bgc.width!==w)bgc.width=w;\n  if(bgc.height!==h)bgc.height=h;\n  if(!paths)return;\n  const c2=bgcx,z=bgcam.z;\n  c2.setTransform(1,0,0,1,0,0);\n  c2.clearRect(0,0,w,h);\n  const g=c2.createLinearGradient(0,0,0,h);\n  g.addColorStop(0,'#0d2b45');g.addColorStop(0.5,'#0a2036');g.addColorStop(1,'#0c2438');\n  c2.fillStyle=g;c2.fillRect(0,0,w,h);\n  const "
+  }
  ]
 }
