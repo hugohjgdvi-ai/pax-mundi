@@ -225,33 +225,124 @@ for ci,c in enumerate(countries):
     carea=sum(p['area'] for p in plist)
     cnt=len(plist)
     avg=carea/cnt
-    rmap=REGMAP.get(c['n'])
-    if rmap:
-        byname={p['n']:p for p in plist}
-        used=set();groups=[]
-        for rn,members in rmap.items():
-            m=[byname[n] for n in members if n in byname]
-            for n in members:
-                if n in byname: used.add(n)
-            if m: groups.append((rn,m))
-        for p in plist:  # restes non mappés
-            if p['n'] not in used: groups.append((p['n'] or c['n'],[p]))
-    else:
-        merged_countries+=1
-        # V8 PROPORTIONNEL : nbRegions = round(airePaysPx / AIRE_CIBLE_REGION)
-        latc=sum(p['cy']*p['area'] for p in plist)/carea
-        aire_px=carea*(PX_PER_DEG**2)*math.cos(math.radians(latc))
-        k=max(2,min(cnt,round(aire_px/AIRE_CIBLE_REGION)))
-        # k-means pondéré par l'aire
-        ptsw=[(p['cx'],p['cy'],p['area']) for p in plist]
-        assign=kmeans(ptsw,k)
-        clusters=defaultdict(list)
-        for i,p in enumerate(plist): clusters[assign[i]].append(p)
-        groups=[]
-        for s,members in clusters.items():
-            if not members: continue
-            big=max(members,key=lambda p:p['area'])
-            groups.append((big['n'] or c['n'],members))
+    # --- V8.2 : régions à AIRE ÉGALE (~AIRE_CIBLE_REGION px²) pour TOUS les pays ---
+    # Frontières réelles de provinces conservées ; une province n'est coupée
+    # (par une ligne droite) que si nécessaire pour égaliser les aires.
+    latc=sum(p['cy']*p['area'] for p in plist)/carea
+    aire_px=carea*(PX_PER_DEG**2)*math.cos(math.radians(latc))
+    k=max(1,min(400,round(aire_px/AIRE_CIBLE_REGION)))
+    target=carea/max(1,k)          # aire cible par région (degrés²)
+    synthetics=[]
+    def clip_rings(rings,coord,val,keep_low):
+        out=[]
+        for r in rings:
+            res=[]
+            n=len(r)
+            for i in range(n):
+                a=r[i]; b=r[(i+1)%n]
+                ain=(a[coord]<=val) if keep_low else (a[coord]>=val)
+                bin_=(b[coord]<=val) if keep_low else (b[coord]>=val)
+                if ain: res.append(a)
+                if ain!=bin_ and b[coord]!=a[coord]:
+                    t=(val-a[coord])/(b[coord]-a[coord])
+                    res.append((a[coord]+t*(b[coord]-a[coord]),a[1-coord]+t*(b[1-coord]-a[1-coord])))
+            if len(res)>=3: out.append(res)
+        return out
+    def rings_area(rings):
+        return sum(abs(ring_area_signed(r)) for r in rings)
+    def make_prov(rings,name):
+        ar=rings_area(rings)
+        xs=[];ys=[]
+        for r in rings:
+            for q in r: xs.append(q[0]);ys.append(q[1])
+        pr={'n':name,'rings':[list(r) for r in rings],'area':ar,
+            'cx':sum(xs)/len(xs),'cy':sum(ys)/len(ys)}
+        synthetics.append(pr)
+        return pr
+    def bisect(grp):
+        A=sum(p['area'] for p in grp)
+        half=A/2
+        xs=[];ys=[]
+        for p in grp:
+            for r in p['rings']:
+                for q in r: xs.append(q[0]);ys.append(q[1])
+        coord=0 if (max(xs)-min(xs))>=(max(ys)-min(ys)) else 1
+        if len(grp)==1:
+            p=grp[0]
+            vals=[q[coord] for r in p['rings'] for q in r]
+            lo,hi=min(vals),max(vals)
+            if hi-lo<1e-9: return [grp,[]]
+            def a_low(val):
+                return rings_area(clip_rings(p['rings'],coord,val,True))
+            for _ in range(30):
+                mid=(lo+hi)/2
+                if a_low(mid)<half: lo=mid
+                else: hi=mid
+            cut=(lo+hi)/2
+            nm=p['n'] or c['n']
+            r1=clip_rings(p['rings'],coord,cut,True)
+            r2=clip_rings(p['rings'],coord,cut,False)
+            g1=[make_prov(r1,nm)] if r1 else []
+            g2=[make_prov(r2,nm)] if r2 else []
+            return [g1,g2]
+        srt=sorted(grp,key=lambda p:p['cx'] if coord==0 else p['cy'])
+        acc=0;bi=0;bd=1e18
+        for i,p in enumerate(srt):
+            d=abs(acc+p['area']-half)
+            if d<bd: bd=d;bi=i
+            acc+=p['area']
+        left0=srt[:bi];cutp=srt[bi];right0=srt[bi+1:]
+        aL=sum(p['area'] for p in left0)
+        need=half-aL
+        if need<=0 or need>=cutp['area']:
+            left=srt[:bi+1]; right=right0
+            if need>=cutp['area'] and right0:
+                left=srt[:bi+1]; right=right0
+            if not left or not right: return [grp,[]]
+            return [left,right]
+        vals=[q[coord] for r in cutp['rings'] for q in r]
+        lo,hi=min(vals),max(vals)
+        def a_low2(val):
+            return rings_area(clip_rings(cutp['rings'],coord,val,True))
+        for _ in range(30):
+            mid=(lo+hi)/2
+            if a_low2(mid)<need: lo=mid
+            else: hi=mid
+        cut=(lo+hi)/2
+        nm=cutp['n'] or c['n']
+        r1=clip_rings(cutp['rings'],coord,cut,True)
+        r2=clip_rings(cutp['rings'],coord,cut,False)
+        left=left0+([make_prov(r1,nm)] if r1 else [])
+        right=right0+([make_prov(r2,nm)] if r2 else [])
+        if not left or not right: return [grp,[]]
+        return [left,right]
+    stack=[list(plist)]
+    leaves=[]
+    guard=0
+    while stack and guard<4000:
+        guard+=1
+        grp=stack.pop()
+        A=sum(p['area'] for p in grp)
+        if A<=target*1.5:
+            if grp: leaves.append(grp)
+            continue
+        if len(grp)==1 and A<=target*3:
+            leaves.append(grp); continue
+        a,b=bisect(grp)
+        if not a or not b:
+            leaves.append(grp); continue
+        stack.append(a); stack.append(b)
+    plist.extend(synthetics)
+    groups=[]
+    used_names=set()
+    for members in leaves:
+        big=max(members,key=lambda p:p['area'])
+        nm=big['n'] or c['n']
+        base=nm;i=2
+        while nm in used_names:
+            nm=base+' ('+str(i)+')';i+=1
+        used_names.add(nm)
+        groups.append((nm,members))
     # découpe par région : l'outline d'une région = arêtes non partagées avec une autre province de la même région
     edge2prov=defaultdict(list)   # arête normalisée -> [(pi, i, ring)]
     for pi,p in enumerate(plist):

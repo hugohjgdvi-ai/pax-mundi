@@ -1,4 +1,4 @@
-name: Rebuild regions proportionnelles
+name: Rebuild regions aire egale
 on:
   push:
     paths: ['tools/regions_gen.py', '.github/workflows/rebuild-regions.yml']
@@ -13,25 +13,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Natural Earth 10m admin-1 (telechargement direct)
+      - name: Natural Earth 10m admin-1
         run: |
           mkdir -p /tmp/natural-earth-vector/geojson
           curl -sL --retry 3 -o /tmp/natural-earth-vector/geojson/ne_10m_admin_1_states_provinces.geojson \
             https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson
-          ls -la /tmp/natural-earth-vector/geojson/
-      - name: Generer les regions proportionnelles
+      - name: Generer les regions (aire egale)
         run: |
           cp tools/wd.json /tmp/wd.json
           cp tools/regions_gen.py /tmp/
-          cd /tmp && python regions_gen.py
+          cd /tmp && python regions_gen.py 2>&1 | tee build1.log
       - name: Convertir en PROVDATA
-        run: python tools/conv_regions.py
+        run: |
+          cd /tmp && python "$GITHUB_WORKSPACE/tools/conv_regions.py" 2>&1 | tee build2.log
       - name: Injecter PROVDATA dans index.html
-        run: python tools/inject_provdata.py
+        run: python tools/inject_provdata.py 2>&1 | tee build3.log
       - name: Commit
         run: |
           git config user.name "vibe-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html tools/prov_flat.json
-          git diff --cached --quiet || git commit -m "V8: regions proportionnelles reconstruites [skip-split]"
+          git diff --cached --quiet || git commit -m "V8.2: regions a aire egale (proportionnelles, frontieres reelles) [skip-split]"
+          git push
+      - name: Journal d'erreur
+        if: failure()
+        run: |
+          cat build1.log build2.log build3.log > tools/rebuild_error.txt 2>/dev/null || echo "voir l'onglet Actions" > tools/rebuild_error.txt
+          git config user.name "vibe-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/rebuild_error.txt
+          git diff --cached --quiet || git commit -m "V8.2: erreur de reconstruction (journal) [skip-split]"
           git push
