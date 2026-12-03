@@ -13,6 +13,10 @@ SKIP={'Siachen Glacier','Coral Sea Islands','Spratly Is.','Ashmore and Cartier I
       'Akrotiri Sovereign Base Area','Dhekelia Sovereign Base Area','US Naval Base Guantanamo Bay',
       'Clipperton Island','Indian Ocean Territories'}
 
+# V8 : découpage PROPORTIONNEL à l'aire de chaque pays
+PX_PER_DEG=30            # échelle de la carte : 30 px par degré (monde 10800x5400 px)
+AIRE_CIBLE_REGION=1200   # px² visés par région  ->  nbRegions = round(airePaysPx / 1200)
+
 d=json.load(open('natural-earth-vector/geojson/ne_10m_admin_1_states_provinces.geojson'))
 
 def ring_area_signed(pts):
@@ -232,12 +236,12 @@ for ci,c in enumerate(countries):
             if m: groups.append((rn,m))
         for p in plist:  # restes non mappés
             if p['n'] not in used: groups.append((p['n'] or c['n'],[p]))
-    elif cnt<=40 or avg>1.2:
-        # admin-1 déjà au niveau région (états US, Länder…) -> garder tel quel
-        groups=[(p['n'] or c['n'],[p]) for p in plist]
     else:
         merged_countries+=1
-        k=max(2,min(30,round(carea/0.35)))
+        # V8 PROPORTIONNEL : nbRegions = round(airePaysPx / AIRE_CIBLE_REGION)
+        latc=sum(p['cy']*p['area'] for p in plist)/carea
+        aire_px=carea*(PX_PER_DEG**2)*math.cos(math.radians(latc))
+        k=max(2,min(cnt,round(aire_px/AIRE_CIBLE_REGION)))
         # k-means pondéré par l'aire
         ptsw=[(p['cx'],p['cy'],p['area']) for p in plist]
         assign=kmeans(ptsw,k)
