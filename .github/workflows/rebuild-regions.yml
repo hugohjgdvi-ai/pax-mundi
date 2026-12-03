@@ -1,0 +1,34 @@
+name: Rebuild regions proportionnelles
+on:
+  push:
+    paths: ['tools/regions_gen.py', '.github/workflows/rebuild-regions.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Natural Earth 10m admin-1 (clone sparse)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natural-earth-vector.git /tmp/ne
+          cd /tmp/ne && git sparse-checkout set geojson
+      - name: Generer les regions proportionnelles
+        run: |
+          cp tools/wd.json /tmp/wd.json
+          cp tools/regions_gen.py /tmp/
+          cd /tmp && python regions_gen.py
+          python tools/conv_regions.py
+      - name: Injecter PROVDATA dans index.html
+        run: python tools/inject_provdata.py
+      - name: Commit
+        run: |
+          git config user.name "vibe-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html tools/prov_flat.json
+          git diff --cached --quiet || git commit -m "V8: regions proportionnelles reconstruites [skip-split]"
+          git push
