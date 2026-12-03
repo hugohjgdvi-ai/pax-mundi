@@ -251,5 +251,71 @@
   "coast": 1,
   "provb": 1,
   "hpbar": 1
- }
+ },
+ "phase6": {
+  "PROVS": [
+   4732612,
+   4733910,
+   4734110,
+   4735086,
+   4743454,
+   4746920
+  ],
+  "REG": [
+   5069199,
+   5179702,
+   5286336,
+   5644590,
+   5860882,
+   6082332
+  ],
+  "prov_flat": [],
+  "regions": [
+   4753681,
+   4753707
+  ],
+  "WORLDDATA": [
+   17375,
+   4726685
+  ],
+  "COUNTRIES": [],
+  "buildWorld": [
+   4733894,
+   6335383,
+   6338028
+  ],
+  "provs=": [
+   4734255,
+   4749875,
+   4753778,
+   4757471,
+   4764679
+  ]
+ },
+ "phase6_samples": [
+  {
+   "kw": "PROVS",
+   "ctx": "0,cap:-1};\n}\n// ---------- état ----------\nlet C=WD.countries, FR=WD.fr, PL=-1, turn=1, gameOver=false;\nlet factions=[],PROVS=[],provIdxByCi=[],armies=[],armSeq=1;\nlet selected=[],dragBox=null,orderTarget=null;\nlet provByPoint=null,cam={x:0,y:13,z:3},mouse={x:0,y:0,down:false,btn:0,sx:0,sy:0,moved:false};\nlet gameClock={left:CLOCK_SEC,speed:1,paused:false};\nlet mkt={oil:2.2,mat:3.4,food:1.1,rare:7.5},relAn=new Map();\nlet jurnal=[];\nlet pan={open:false,prov:-1},tabOn=null;\nconst MAJORS=[];\nlet cvs,ctx,Wpx=0,Hpx=0,TI"
+  },
+  {
+   "kw": "REG",
+   "ctx": "DmRFVlkkEk4Gmpjcte3Y24v9BfBL1tJXyKjzUklK5IZGi8cOQeOP9Ww2Q5utfWGGYLTIUZRO0nhO1gG472Xvffth/ppqaOPwacIQJNdwzadVvzat7X/AOuI1REGUyx08Xj0CRrGE8opoFAkHYft63wLLXMUqFrKeQyAeRVvGH23vvYfXfuMNslfHRxqzKkZckWCsG2uSQNr/wCIxpR55FLMhfxEMjeREjPPO4tvhaGHxWy8QIwqPBvbyqxNtx5dO+x49MKT1ahiFq7HXYBkNjvvwL/phvpvB1szvUgRqC8elvMTfkckW97fyxvNmSwXjpjDE7t5bqXF+BcAggbe31xCAvysslVpqKOkqomLNeOaQi/b83H0w4mpkaRvEHmtcEIWVfqe59sM8ubw0gMtZMkob8ohFr9tgeb/AFwhD1dRy6oxHJDJGWsukupAa3bv67bYarFH6SaQRyBJTGWGkOADbY8fztiL1vTa5g/zFXUjM6nSqsZGKbL66bnbn0OHiCtaeMz07"
+  },
+  {
+   "kw": "regions",
+   "ctx": "eckCapt(p){p.captured=p.captured||0;}\nfunction checkCountry(ci,oldOwner,byFid){\n  // un pays tombe si l'ensemble de SES regions est perdue (incl. regions occupees par lui : elles n'appartiennent pas a son ci)\n  const provs=provIdxByCi[ci];\n  const fell=provs.every(p=>p.owner!==ci);\n  if(fell){\n    const f=factions[ci];\n    if(f&&f.alive){\n      f.alive=false;\n      const isMaj=MAJORS.indexOf(oldOwner)>=0;\n      journal('war','🏳️ '+nameOf(oldOwner)+(isMaj?' (SUPERPUISSANCE)':'')+' capitule devant '+nameOf(byFid)+' !"
+  },
+  {
+   "kw": "WORLDDATA",
+   "ctx": "2\">REJOUER</button></div></div>\n<script src=\"https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js\"></script>\n<script>const WORLDDATA={\"countries\": [{\"n\": \"Afghanistan\", \"cx\": 67.84, \"cy\": 33.91, \"r\": [[[61.21, 35.65], [62.23, 35.27], [62.98, 35.4], [63.19, 35.86], [63.98, 36.01], [64.55, 36.31], [64.75, 37.11], [65.59, 37.31], [65.75, 37.66], [66.22, 37.39], [66.52, 37.36], [67.08, 37.36], [67.83, 37.14], [68.14, 37.02], [68.86, 37.34], [69.2, 37.15], [69.52, 37.61], [70.12, 37.59], [70.27, 37.74], [70.38, 38.14], [70"
+  },
+  {
+   "kw": "buildWorld",
+   "ctx": "22;}\nfunction lockOf(ci){return WD.locked.indexOf(C[ci].n)>=0;}\n// ---------- construction du monde ----------\nfunction buildWorld(){\n  PROVS=[];provIdxByCi=[];\n  let pid=0;\n  for(let ci=0;ci<C.length;ci++){\n    const list=[];\n    const pdata=PROVDATA[ci]||[];\n    for(let li=0;li<pdata.length;li++){const p=provBuild(ci,li);p.pg=pid++;PROVS.push(p);list.push(p);}\n    provIdxByCi.push(list);\n  }\n  // villes -> province\n  for(let ci=0;ci<C.length;ci++){\n    const ct=C[ci].ct||[],provs=provIdxByCi[ci];\n    for(let vi=0"
+  },
+  {
+   "kw": "provs=",
+   "ctx": ");}\n    provIdxByCi.push(list);\n  }\n  // villes -> province\n  for(let ci=0;ci<C.length;ci++){\n    const ct=C[ci].ct||[],provs=provIdxByCi[ci];\n    for(let vi=0;vi<ct.length;vi++){\n      const v=ct[vi];if(!v||v[0]===null)continue;\n      const x=v[2],y=v[1];\n      let best=-1,bd=1e9;\n      for(let k=0;k<provs.length;k++){\n        const p=provs[k];\n        const inx=x>=p.bb[0]&&x<=p.bb[2]&&y>=p.bb[1]&&y<=p.bb[3];\n        if(inx){\n          let hit=false;\n          for(const r of p.rings){if(pipRing(x,y,r)){hit=true;br"
+  }
+ ]
 }
