@@ -13,7 +13,7 @@ SKIP={'Siachen Glacier','Coral Sea Islands','Spratly Is.','Ashmore and Cartier I
       'Akrotiri Sovereign Base Area','Dhekelia Sovereign Base Area','US Naval Base Guantanamo Bay',
       'Clipperton Island','Indian Ocean Territories'}
 
-# V8 (relance) : découpage PROPORTIONNEL à l'aire de chaque pays
+# V8 : découpage PROPORTIONNEL à l'aire de chaque pays
 PX_PER_DEG=30            # échelle de la carte : 30 px par degré (monde 10800x5400 px)
 AIRE_CIBLE_REGION=1200   # px² visés par région  ->  nbRegions = round(airePaysPx / 1200)
 
