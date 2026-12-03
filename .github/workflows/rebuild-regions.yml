@@ -15,14 +15,13 @@ jobs:
           python-version: '3.x'
       - name: Natural Earth 10m admin-1 (clone sparse)
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natural-earth-vector.git /tmp/ne
-          cd /tmp/ne && git sparse-checkout set geojson
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natural-earth-vector.git /tmp/natural-earth-vector
+          cd /tmp/natural-earth-vector && git sparse-checkout set geojson
       - name: Generer les regions proportionnelles
         run: |
           cp tools/wd.json /tmp/wd.json
           cp tools/regions_gen.py /tmp/
-          cd /tmp && python regions_gen.py
-          python tools/conv_regions.py
+          cd /tmp && python regions_gen.py && python /home/runner/work/pax-mundi/pax-mundi/tools/conv_regions.py
       - name: Injecter PROVDATA dans index.html
         run: python tools/inject_provdata.py
       - name: Commit
