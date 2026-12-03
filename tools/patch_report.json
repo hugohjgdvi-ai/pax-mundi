@@ -317,5 +317,16 @@
    "kw": "provs=",
    "ctx": ");}\n    provIdxByCi.push(list);\n  }\n  // villes -> province\n  for(let ci=0;ci<C.length;ci++){\n    const ct=C[ci].ct||[],provs=provIdxByCi[ci];\n    for(let vi=0;vi<ct.length;vi++){\n      const v=ct[vi];if(!v||v[0]===null)continue;\n      const x=v[2],y=v[1];\n      let best=-1,bd=1e9;\n      for(let k=0;k<provs.length;k++){\n        const p=provs[k];\n        const inx=x>=p.bb[0]&&x<=p.bb[2]&&y>=p.bb[1]&&y<=p.bb[3];\n        if(inx){\n          let hit=false;\n          for(const r of p.rings){if(pipRing(x,y,r)){hit=true;br"
   }
- ]
+ ],
+ "phase7": {
+  "total_regions": 2020,
+  "nb_pays": 178,
+  "min": 1,
+  "max": 86,
+  "selection": {
+   "France": 18,
+   "Portugal": 6
+  },
+  "index_size": 2803846
+ }
 }
