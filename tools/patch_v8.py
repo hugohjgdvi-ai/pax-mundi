@@ -1,17 +1,29 @@
 #!/usr/bin/env python3
-# Phase 6 : comment les donnees regions/provinces sont integrees dans index.html
+# Phase 7 : verification des regions proportionnelles dans index.html
 import re, json
 src = open('index.html', encoding='utf-8').read()
-out = {}
-for kw in ['PROVS', 'REG', 'prov_flat', 'regions', 'WORLDDATA', 'COUNTRIES', 'buildWorld', 'provs=']:
-    idxs = [m.start() for m in re.finditer(re.escape(kw), src)][:6]
-    out[kw] = idxs
-samples = []
-for kw, pos in out.items():
-    if pos:
-        samples.append({'kw': kw, 'ctx': src[max(0,pos[0]-120):pos[0]+400]})
+i = src.find('const PROVDATA=')
+assert i >= 0
+start = i + len('const PROVDATA=')
+end = start
+while True:
+    end = src.find(';', end)
+    try:
+        data = json.loads(src[start:end]); break
+    except Exception:
+        end += 1
+wd = json.loads(re.search(r'const WORLDDATA=(\{.*?\});\n', src, re.S).group(1)) if False else None
+# stats
+counts = [len(c) for c in data]
+total = sum(counts)
+# noms des pays depuis WORLDDATA (simple: chercher "n":"..." dans l'ordre)
+names = re.findall(r'"n": "([^"]+)"', src[:src.find('const PROVDATA=')])
+names = names[:len(data)]
+sel = {}
+for want in ['France', 'Espagne', 'États-Unis', 'Allemagne', 'Russie', 'Chine', 'Brésil', 'Belgique', 'Portugal', 'Maroc', 'Algérie', 'Inde', 'Australie']:
+    if want in names:
+        sel[want] = counts[names.index(want)]
 old = json.load(open('tools/patch_report.json', encoding='utf-8'))
-old['phase6'] = out
-old['phase6_samples'] = samples
+old['phase7'] = {'total_regions': total, 'nb_pays': len(data), 'min': min(counts), 'max': max(counts), 'selection': sel, 'index_size': len(src)}
 json.dump(old, open('tools/patch_report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('PHASE6', {k: len(v) for k, v in out.items()})
+print('PHASE7', total, sel)
